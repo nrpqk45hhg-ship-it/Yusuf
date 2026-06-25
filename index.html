@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tekel Yapı Market — Gücü Hissettiren Yapı</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">T</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="logo-t">TEK</span><span class="logo-el">EL</span>
+      <span class="logo-sub">YAPI MARKET</span>
+    </div>
+    <div class="nav-links">
+      <a href="#urunler" class="nav-link">Ürünler</a>
+      <a href="#neden-biz" class="nav-link">Neden Biz</a>
+      <a href="#hakkimizda" class="nav-link">Hakkımızda</a>
+      <a href="#iletisim" class="nav-link nav-cta">İletişim</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#urunler">Ürünler</a>
+    <a href="#neden-biz">Neden Biz</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        Türkiye'nin Güvenilir Yapı Marketi
+      </div>
+      <h1 class="hero-title">
+        <span class="line-1">YAPI</span>
+        <span class="line-2">DÜNYASI<span class="accent">NI</span></span>
+        <span class="line-3">YENİDEN <span class="outline-text">TANIMLA</span></span>
+      </h1>
+      <p class="hero-desc">
+        30 yılı aşkın deneyimimizle yapı malzemelerinde kalite, güven ve yenilikçiliği tek çatı altında sunuyoruz. Her projeniz için yanınızdayız.
+      </p>
+      <div class="hero-actions">
+        <a href="#urunler" class="btn-primary">
+          <span>Ürünleri Keşfet</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#hakkimizda" class="btn-ghost">Hikayemiz</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="15000">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Ürün Çeşidi</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="30">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Yıl Deneyim</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="50000">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Mutlu Müşteri</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="building-ani">
+        <div class="b-block b1"></div>
+        <div class="b-block b2"></div>
+        <div class="b-block b3"></div>
+        <div class="b-block b4"></div>
+        <div class="b-glow"></div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Kaydır</span>
+    </div>
+  </section>
+
+  <!-- Marquee Band -->
+  <div class="marquee-band">
+    <div class="marquee-inner">
+      <span>BETON</span><span class="dot">◆</span>
+      <span>ÇELİK</span><span class="dot">◆</span>
+      <span>AHŞAP</span><span class="dot">◆</span>
+      <span>İNŞAAT MALZEMESİ</span><span class="dot">◆</span>
+      <span>ELEKTRİK</span><span class="dot">◆</span>
+      <span>TESISAT</span><span class="dot">◆</span>
+      <span>BOYA & CEPHE</span><span class="dot">◆</span>
+      <span>ZEMİN & KAPLAMA</span><span class="dot">◆</span>
+      <span>BETON</span><span class="dot">◆</span>
+      <span>ÇELİK</span><span class="dot">◆</span>
+      <span>AHŞAP</span><span class="dot">◆</span>
+      <span>İNŞAAT MALZEMESİ</span><span class="dot">◆</span>
+      <span>ELEKTRİK</span><span class="dot">◆</span>
+      <span>TESISAT</span><span class="dot">◆</span>
+      <span>BOYA & CEPHE</span><span class="dot">◆</span>
+      <span>ZEMİN & KAPLAMA</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products" id="urunler">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">KATEGORİLER</span>
+        <h2 class="section-title">Her İhtiyacınız<br /><em>Burada</em></h2>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card card-large" data-index="0">
+          <div class="card-bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="32" width="12" height="24" fill="#FF6B00"/>
+              <rect x="26" y="20" width="12" height="36" fill="#FFB300"/>
+              <rect x="44" y="8" width="12" height="48" fill="#FF6B00"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Ham Yapı Malzemeleri</h3>
+            <p>Çimento, kum, çakıl, demir ve beton ürünleri ile her projenizin temeli sağlam olsun.</p>
+            <span class="card-count">2,400+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="product-card" data-index="1">
+          <div class="card-bg" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="20" stroke="#FF6B00" stroke-width="3"/>
+              <path d="M32 12 L32 52 M12 32 L52 32" stroke="#FFB300" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Elektrik & Aydınlatma</h3>
+            <p>Pano, kablo, priz ve aydınlatma sistemleri.</p>
+            <span class="card-count">1,800+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="product-card" data-index="2">
+          <div class="card-bg" style="background: linear-gradient(135deg, #1a0533 0%, #2d1b69 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M16 48 C16 32 32 20 32 20 C32 20 48 32 48 48" stroke="#FF6B00" stroke-width="3" fill="none"/>
+              <rect x="20" y="36" width="24" height="12" rx="2" fill="#FFB300"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Çatı & İzolasyon</h3>
+            <p>Kiremit, shingle, XPS ve mantolama sistemleri.</p>
+            <span class="card-count">950+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="product-card" data-index="3">
+          <div class="card-bg" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2a3b 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="8" width="48" height="48" rx="4" stroke="#FF6B00" stroke-width="2"/>
+              <rect x="16" y="16" width="14" height="14" fill="#FFB300"/>
+              <rect x="34" y="16" width="14" height="14" fill="#FF6B00" opacity="0.6"/>
+              <rect x="16" y="34" width="14" height="14" fill="#FF6B00" opacity="0.6"/>
+              <rect x="34" y="34" width="14" height="14" fill="#FFB300"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Zemin & Kaplama</h3>
+            <p>Seramik, granit, parke ve vinyl zemin çözümleri.</p>
+            <span class="card-count">3,200+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="product-card" data-index="4">
+          <div class="card-bg" style="background: linear-gradient(135deg, #1a2a00 0%, #2d4500 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 8 L8 24 L8 56 L56 56 L56 24 Z" stroke="#FF6B00" stroke-width="2" fill="none"/>
+              <rect x="24" y="36" width="16" height="20" fill="#FFB300"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Kapı & Pencere</h3>
+            <p>PVC, ahşap, alüminyum kapı-pencere sistemleri.</p>
+            <span class="card-count">780+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="product-card card-large" data-index="5">
+          <div class="card-bg" style="background: linear-gradient(135deg, #2a0d0d 0%, #450000 100%)"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M8 56 L32 8 L56 56 Z" fill="#FF6B00" opacity="0.4"/>
+              <path d="M20 56 L32 28 L44 56 Z" fill="#FFB300" opacity="0.7"/>
+              <circle cx="32" cy="20" r="6" fill="#FF6B00"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3>Boya & Yüzey İşlemleri</h3>
+            <p>İç ve dış cephe boyaları, astar, alçı ve sıva ürünleriyle kusursuz yüzeyler için profesyonel çözümler.</p>
+            <span class="card-count">2,100+ ürün</span>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section class="why-us" id="neden-biz">
+    <div class="why-bg-text">TEKEL</div>
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">NEDEN BİZ</span>
+        <h2 class="section-title">Rakiplerimizden<br /><em>Farkımız</em></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item" data-index="0">
+          <div class="feature-num">01</div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L30 18H44L34 28L38 42L24 34L10 42L14 28L4 18H18Z" fill="#FF6B00"/>
+            </svg>
+          </div>
+          <h3>Kalite Güvencesi</h3>
+          <p>Tüm ürünlerimiz uluslararası standartlarda test edilmiş, sertifikalı tedarikçilerden temin edilmektedir.</p>
+        </div>
+        <div class="feature-item" data-index="1">
+          <div class="feature-num">02</div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" stroke="#FF6B00" stroke-width="3"/>
+              <path d="M24 14 L24 24 L32 28" stroke="#FFB300" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Hızlı Teslimat</h3>
+          <p>Stok güvencesi ve geniş araç filomuzla İstanbul genelinde aynı gün, diğer illere 48 saat içinde teslimat.</p>
+        </div>
+        <div class="feature-item" data-index="2">
+          <div class="feature-num">03</div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 40 L8 20 L24 8 L40 20 L40 40 Z" stroke="#FF6B00" stroke-width="3" fill="none"/>
+              <path d="M18 40 L18 28 L30 28 L30 40" stroke="#FFB300" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Uzman Danışmanlık</h3>
+          <p>30 yıllık tecrübeli ekibimiz projenizin her aşamasında ücretsiz teknik destek sağlar.</p>
+        </div>
+        <div class="feature-item" data-index="3">
+          <div class="feature-num">04</div>
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="16" width="32" height="24" rx="3" stroke="#FF6B00" stroke-width="3"/>
+              <path d="M16 16 L16 12 C16 8.7 18.7 6 22 6 L26 6 C29.3 6 32 8.7 32 12 L32 16" stroke="#FFB300" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Güvenli Ödeme</h3>
+          <p>Nakit, kredi kartı, havale ve kurumsal fatura seçenekleriyle esnek ödeme imkânı.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bant Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-wrap">
+        <div class="stats-left">
+          <span class="section-tag">RAKAMLARLA TEKEL</span>
+          <h2>Güven veren<br /><em>deneyim</em></h2>
+          <a href="#iletisim" class="btn-primary">
+            <span>Hemen İletişime Geç</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="stats-right">
+          <div class="big-stat">
+            <span class="big-num count-anim" data-target="30">0</span>
+            <span class="big-suffix">+</span>
+            <p>Yıllık Köklü Deneyim</p>
+          </div>
+          <div class="big-stat">
+            <span class="big-num count-anim" data-target="15000">0</span>
+            <span class="big-suffix">+</span>
+            <p>Farklı Ürün Çeşidi</p>
+          </div>
+          <div class="big-stat">
+            <span class="big-num count-anim" data-target="98">0</span>
+            <span class="big-suffix">%</span>
+            <p>Müşteri Memnuniyeti</p>
+          </div>
+          <div class="big-stat">
+            <span class="big-num count-anim" data-target="50000">0</span>
+            <span class="big-suffix">+</span>
+            <p>Tamamlanan Proje</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="hakkimizda">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-visual">
+          <div class="about-card main-card">
+            <div class="about-year">1994</div>
+            <div class="about-year-label">Kuruluş Yılı</div>
+          </div>
+          <div class="about-card side-card">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="35" stroke="#FF6B00" stroke-width="2" stroke-dasharray="10 5"/>
+              <text x="40" y="36" text-anchor="middle" fill="#FF6B00" font-size="18" font-weight="bold">ISO</text>
+              <text x="40" y="52" text-anchor="middle" fill="#FFB300" font-size="10">9001:2015</text>
+            </svg>
+            <p>Kalite Sertifikası</p>
+          </div>
+          <div class="about-card tag-card">
+            <span>🏆</span>
+            <p>Sektör Ödülü<br /><small>2023, 2024</small></p>
+          </div>
+          <div class="about-bg-circle"></div>
+        </div>
+        <div class="about-text">
+          <span class="section-tag">HAKKIMIZDA</span>
+          <h2>Bir <em>vizyonun</em><br />inşa ettiği marka</h2>
+          <p class="about-lead">1994 yılında küçük bir dükkân olarak başlayan Tekel Yapı Market, bugün Türkiye'nin en güvenilir yapı malzemeleri tedarikçilerinden biri hâline gelmiştir.</p>
+          <p>Her geçen yıl büyüyen ürün yelpazemiz, uzman kadromuz ve müşteri odaklı anlayışımızla sektörde öncü olmaya devam ediyoruz. Küçük ev projelerinden dev inşaat sitelerine kadar her ölçekte çözüm sunuyoruz.</p>
+          <div class="about-highlights">
+            <div class="highlight">
+              <svg viewBox="0 0 20 20" fill="#FF6B00"><path d="M10 2L12.4 7.2L18 8L14 12L15 17.8L10 15.2L5 17.8L6 12L2 8L7.6 7.2Z"/></svg>
+              ISO 9001:2015 Sertifikalı
+            </div>
+            <div class="highlight">
+              <svg viewBox="0 0 20 20" fill="#FF6B00"><path d="M10 2L12.4 7.2L18 8L14 12L15 17.8L10 15.2L5 17.8L6 12L2 8L7.6 7.2Z"/></svg>
+              Ücretsiz Teknik Danışmanlık
+            </div>
+            <div class="highlight">
+              <svg viewBox="0 0 20 20" fill="#FF6B00"><path d="M10 2L12.4 7.2L18 8L14 12L15 17.8L10 15.2L5 17.8L6 12L2 8L7.6 7.2Z"/></svg>
+              7/24 Müşteri Hattı
+            </div>
+            <div class="highlight">
+              <svg viewBox="0 0 20 20" fill="#FF6B00"><path d="M10 2L12.4 7.2L18 8L14 12L15 17.8L10 15.2L5 17.8L6 12L2 8L7.6 7.2Z"/></svg>
+              Kurumsal Fatura Desteği
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">MÜŞTERİ YORUMLARI</span>
+        <h2 class="section-title">Onlar <em>anlatsın</em></h2>
+      </div>
+      <div class="testi-slider" id="testiSlider">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Tekel Yapı Market ile çalışmak inşaatımızı zamanında teslim etmemizi sağladı. Malzeme kalitesi mükemmel, teslimat süper hızlıydı!"</p>
+            <div class="testi-author">
+              <div class="author-avatar">AY</div>
+              <div>
+                <strong>Ahmet Yılmaz</strong>
+                <span>Müteahhit, İstanbul</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"30 yıldır bu sektördeyim, Tekel gibi güvenilir ve fiyat-performans oranı bu denli yüksek bir market görmedim."</p>
+            <div class="testi-author">
+              <div class="author-avatar">MK</div>
+              <div>
+                <strong>Mehmet Kaya</strong>
+                <span>İnşaat Mühendisi, Ankara</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Evimi yenilerken tüm malzemeleri buradan aldım. Personel çok bilgili, fiyatlar piyasanın altında. Kesinlikle tavsiye ederim!"</p>
+            <div class="testi-author">
+              <div class="author-avatar">SE</div>
+              <div>
+                <strong>Selin Erdoğan</strong>
+                <span>Ev Sahibi, İzmir</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p>"Kurumsal müşteri olarak yıllardır alışveriş yapıyoruz. Vade imkânları ve özel fiyatlandırma sistemi gerçekten işimize yarıyor."</p>
+            <div class="testi-author">
+              <div class="author-avatar">BÇ</div>
+              <div>
+                <strong>Berk Çelik</strong>
+                <span>Proje Yöneticisi, Bursa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="testiPrev">←</button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-btn" id="testiNext">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="iletisim">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="section-tag">İLETİŞİM</span>
+          <h2>Projeniz için<br /><em>buradayız</em></h2>
+          <p>Her türlü soru, sipariş ve danışmanlık için bizimle iletişime geçin. Uzman ekibimiz en kısa sürede size dönecektir.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Adres</strong>
+                <span>Organize Sanayi Bölgesi, 5. Cadde No:42, İstanbul</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Telefon</strong>
+                <span>0212 555 66 77</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <strong>E-posta</strong>
+                <span>info@tekelvapimarket.com.tr</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12,6 12,12 16,14"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Çalışma Saatleri</strong>
+                <span>Pzt–Cmt: 08:00–19:00 / Pazar: 09:00–17:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" id="name" placeholder=" " required />
+                <label for="name">Adınız Soyadınız</label>
+              </div>
+              <div class="form-group">
+                <input type="tel" id="phone" placeholder=" " required />
+                <label for="phone">Telefon Numaranız</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">E-posta Adresiniz</label>
+            </div>
+            <div class="form-group">
+              <select id="subject">
+                <option value="" disabled selected>Konu Seçiniz</option>
+                <option>Ürün Bilgisi</option>
+                <option>Fiyat Teklifi</option>
+                <option>Teslimat Bilgisi</option>
+                <option>Kurumsal Satış</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea id="message" rows="4" placeholder=" " required></textarea>
+              <label for="message">Mesajınız</label>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <span>Mesaj Gönder</span>
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="nav-logo footer-logo">
+              <span class="logo-t">TEK</span><span class="logo-el">EL</span>
+              <span class="logo-sub">YAPI MARKET</span>
+            </div>
+            <p>30 yıldır güven, kalite ve yenilikle Türkiye'nin yapı sektörüne hizmet veriyoruz.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Ürünler</h4>
+            <ul>
+              <li><a href="#">Ham Yapı Malzemeleri</a></li>
+              <li><a href="#">Elektrik & Aydınlatma</a></li>
+              <li><a href="#">Çatı & İzolasyon</a></li>
+              <li><a href="#">Zemin & Kaplama</a></li>
+              <li><a href="#">Kapı & Pencere</a></li>
+              <li><a href="#">Boya & Yüzey</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Kurumsal</h4>
+            <ul>
+              <li><a href="#">Hakkımızda</a></li>
+              <li><a href="#">Kariyer</a></li>
+              <li><a href="#">Basın</a></li>
+              <li><a href="#">Sertifikalar</a></li>
+              <li><a href="#">Gizlilik Politikası</a></li>
+              <li><a href="#">Kullanım Şartları</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Hizmetler</h4>
+            <ul>
+              <li><a href="#">Teknik Danışmanlık</a></li>
+              <li><a href="#">Kurumsal Satış</a></li>
+              <li><a href="#">Toplu Sipariş</a></li>
+              <li><a href="#">Proje Desteği</a></li>
+              <li><a href="#">Montaj Hizmetleri</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2024 Tekel Yapı Market. Tüm hakları saklıdır.</p>
+        <p>Tasarım & Geliştirme — <span class="accent-text">Tekel Digital</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/902125556677" class="whatsapp-float" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
