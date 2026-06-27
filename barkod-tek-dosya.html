@@ -37,24 +37,28 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Sego
 .stat-box { background: #fff; border-radius: 12px; padding: 16px 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
 .stat-val { display: block; font-size: 1.4rem; font-weight: 800; color: var(--purple); }
 .stat-label { display: block; font-size: .75rem; color: var(--text-soft); margin-top: 2px; }
-.scanner-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: #000; overflow: hidden; }
-#qr-reader { width: 100% !important; border: none !important; }
-#qr-reader video { width: 100% !important; object-fit: cover; }
-#qr-reader__scan_region { border: none !important; }
-#qr-reader__dashboard { display: none !important; }
-.scanner-frame { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); width: 240px; height: 180px; pointer-events: none; }
+
+/* SCANNER */
+.scanner-wrap { flex: 1; position: relative; background: #000; overflow: hidden; }
+#scan-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#scan-canvas { display: none; }
+.scanner-frame { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -58%); width: 75vw; max-width: 300px; height: 140px; pointer-events: none; }
 .corner { position: absolute; width: 28px; height: 28px; border-color: #fff; border-style: solid; border-width: 0; }
 .corner.tl { top:0;left:0;border-top-width:4px;border-left-width:4px;border-radius:4px 0 0 0; }
 .corner.tr { top:0;right:0;border-top-width:4px;border-right-width:4px;border-radius:0 4px 0 0; }
 .corner.bl { bottom:0;left:0;border-bottom-width:4px;border-left-width:4px;border-radius:0 0 0 4px; }
 .corner.br { bottom:0;right:0;border-bottom-width:4px;border-right-width:4px;border-radius:0 0 4px 0; }
-.scan-line { position: absolute; left: 10px; right: 10px; height: 2px; background: linear-gradient(90deg, transparent, var(--purple), transparent); top: 0; animation: scanAnim 1.8s ease-in-out infinite; }
-@keyframes scanAnim { 0%,100% { top: 10px; } 50% { top: calc(100% - 10px); } }
-.scan-hint { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .85rem; background: rgba(0,0,0,.5); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+.scan-line { position: absolute; left: 10px; right: 10px; height: 2px; background: linear-gradient(90deg, transparent, var(--purple), transparent); animation: scanAnim 1.8s ease-in-out infinite; }
+@keyframes scanAnim { 0%,100% { top: 8px; } 50% { top: calc(100% - 8px); } }
+.scan-hint { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .82rem; background: rgba(0,0,0,.6); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+.scan-status { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .75rem; background: rgba(0,0,0,.55); padding: 4px 12px; border-radius: 16px; white-space: nowrap; }
+.scan-ok-flash { position: absolute; inset: 0; background: rgba(108,62,232,.35); opacity: 0; pointer-events: none; transition: opacity .1s; }
+.scan-ok-flash.show { opacity: 1; }
 .manual-input-row { display: flex; gap: 8px; padding: 12px 16px; background: #1a1a2e; flex-shrink: 0; }
 .manual-input-row input { flex: 1; border: 1px solid #444; background: #222; color: #fff; border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
 .manual-input-row input::placeholder { color: #666; }
 .manual-input-row button { background: var(--purple); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
+
 .product-detail { flex: 1; overflow-y: auto; padding: 20px 20px 100px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .product-barcode-display { font-size: .8rem; color: var(--text-soft); letter-spacing: 2px; font-family: monospace; }
 .product-image-placeholder { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
@@ -142,7 +146,6 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Sego
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 @media print { body > *:not(.receipt-paper) { display: none; } .receipt-paper { box-shadow: none; } }
 </style>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body>
 
@@ -181,13 +184,16 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Sego
     <div style="width:60px"></div>
   </div>
   <div class="scanner-wrap">
-    <div id="qr-reader"></div>
+    <video id="scan-video" autoplay playsinline muted></video>
+    <canvas id="scan-canvas"></canvas>
     <div class="scanner-frame">
       <div class="corner tl"></div><div class="corner tr"></div>
       <div class="corner bl"></div><div class="corner br"></div>
       <div class="scan-line"></div>
     </div>
+    <div class="scan-status" id="scan-status">Kamera başlatılıyor...</div>
     <p class="scan-hint">Barkodu çerçeve içine getirin</p>
+    <div class="scan-ok-flash" id="scan-ok-flash"></div>
   </div>
   <div class="manual-input-row">
     <input type="text" id="scanner-manual-input" placeholder="Barkodu buraya yazın..." inputmode="numeric" />
@@ -316,32 +322,32 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Sego
 
 <script>
 'use strict';
+
+// ===== VERİ =====
 let products = JSON.parse(localStorage.getItem('barkod_products') || '[]');
-let cart = JSON.parse(localStorage.getItem('barkod_cart') || '[]');
-let html5QrCode = null;
-let currentBarcode = '';
+let cart     = JSON.parse(localStorage.getItem('barkod_cart')     || '[]');
 let productBackTarget = 'screen-home';
 
 if (products.length === 0) {
   products = [
-    { id: 1, barcode: '8699421972038', name: 'Banyo VC Kilidi', price: 2.78, category: 'Yapı', stock: 45 },
-    { id: 2, barcode: '8690504010228', name: 'Silgi Beyaz', price: 1.50, category: 'Kırtasiye', stock: 200 },
-    { id: 3, barcode: '8690526040085', name: 'Kalem HB 2li', price: 3.25, category: 'Kırtasiye', stock: 150 },
-    { id: 4, barcode: '8699748020106', name: 'Dübel 6mm 100lü', price: 12.50, category: 'Yapı', stock: 80 },
-    { id: 5, barcode: '8690363021123', name: 'Elektrik Bandı', price: 4.90, category: 'Yapı', stock: 60 },
+    { id:1, barcode:'8699421972038', name:'Banyo VC Kilidi',   price:2.78,  category:'Yapı',      stock:45  },
+    { id:2, barcode:'8690504010228', name:'Silgi Beyaz',        price:1.50,  category:'Kırtasiye', stock:200 },
+    { id:3, barcode:'8690526040085', name:'Kalem HB 2li',       price:3.25,  category:'Kırtasiye', stock:150 },
+    { id:4, barcode:'8699748020106', name:'Dübel 6mm 100lü',    price:12.50, category:'Yapı',      stock:80  },
+    { id:5, barcode:'8690363021123', name:'Elektrik Bandı',     price:4.90,  category:'Yapı',      stock:60  },
   ];
   saveProducts();
 }
-
 function saveProducts() { localStorage.setItem('barkod_products', JSON.stringify(products)); }
-function saveCart()     { localStorage.setItem('barkod_cart',     JSON.stringify(cart)); }
+function saveCart()     { localStorage.setItem('barkod_cart',     JSON.stringify(cart));     }
 
+// ===== EKRAN YÖNETİMİ =====
 const screens = document.querySelectorAll('.screen');
 function showScreen(id, back) {
   screens.forEach(s => {
-    if (s.id === id) { s.classList.add('active'); s.classList.remove('slide-left'); }
-    else if (s.classList.contains('active')) { s.classList.remove('active'); s.classList.add(back ? '' : 'slide-left'); }
-    else { s.classList.remove('slide-left'); }
+    if (s.id === id)                        { s.classList.add('active'); s.classList.remove('slide-left'); }
+    else if (s.classList.contains('active')){ s.classList.remove('active'); if (!back) s.classList.add('slide-left'); }
+    else                                    { s.classList.remove('slide-left'); }
   });
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.screen === id));
   if (id !== 'screen-scanner') stopScanner();
@@ -353,67 +359,167 @@ document.querySelectorAll('.nav-item').forEach(btn => {
     if (t === 'screen-scanner') startScanner();
     showScreen(t);
     updateHomeStats();
-    if (t === 'screen-cart') renderCart();
+    if (t === 'screen-cart')     renderCart();
     if (t === 'screen-products') renderProductList();
   });
 });
-
-document.querySelectorAll('.back-btn[data-target]').forEach(btn => {
-  btn.addEventListener('click', () => showScreen(btn.dataset.target, true));
-});
+document.querySelectorAll('.back-btn[data-target]').forEach(btn =>
+  btn.addEventListener('click', () => showScreen(btn.dataset.target, true))
+);
 document.getElementById('product-back-btn').addEventListener('click', () => showScreen(productBackTarget, true));
 
+// ===== ANA SAYFA =====
 document.getElementById('btn-scan').addEventListener('click', () => { startScanner(); showScreen('screen-scanner'); });
-document.getElementById('btn-manual').addEventListener('click', () => { startScanner(); showScreen('screen-scanner'); setTimeout(() => document.getElementById('scanner-manual-input').focus(), 300); });
+document.getElementById('btn-manual').addEventListener('click', () => {
+  startScanner(); showScreen('screen-scanner');
+  setTimeout(() => document.getElementById('scanner-manual-input').focus(), 300);
+});
 document.getElementById('btn-admin').addEventListener('click', () => { showScreen('screen-products'); renderProductList(); });
 
 function updateHomeStats() {
   document.getElementById('stat-products').textContent = products.length;
-  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-  const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  document.getElementById('stat-cart').textContent = totalQty;
-  document.getElementById('stat-total').textContent = '₺' + totalPrice.toFixed(2);
+  const qty   = cart.reduce((s,i) => s + i.qty, 0);
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('stat-cart').textContent  = qty;
+  document.getElementById('stat-total').textContent = '₺' + total.toFixed(2);
   const badge = document.getElementById('cart-badge');
-  if (totalQty > 0) { badge.textContent = totalQty; badge.style.display = 'flex'; } else { badge.style.display = 'none'; }
+  qty > 0 ? (badge.textContent = qty, badge.style.display = 'flex') : (badge.style.display = 'none');
 }
 updateHomeStats();
 
-function startScanner() {
-  if (html5QrCode) return;
-  html5QrCode = new Html5Qrcode('qr-reader');
-  const config = {
-    fps: 15,
-    qrbox: { width: 280, height: 150 },
-    formatsToSupport: [
-      Html5QrcodeSupportedFormats.EAN_13,
-      Html5QrcodeSupportedFormats.EAN_8,
-      Html5QrcodeSupportedFormats.UPC_A,
-      Html5QrcodeSupportedFormats.UPC_E,
-      Html5QrcodeSupportedFormats.CODE_128,
-      Html5QrcodeSupportedFormats.CODE_39,
-      Html5QrcodeSupportedFormats.CODE_93,
-      Html5QrcodeSupportedFormats.ITF,
-      Html5QrcodeSupportedFormats.QR_CODE,
-    ],
-    experimentalFeatures: { useBarCodeDetectorIfSupported: true },
+// ===== BARKOD TARAYICI =====
+let scanStream   = null;
+let scanRafId    = null;
+let detector     = null;
+let lastBarcode  = '';
+let lastBarcodeTs= 0;
+
+const video    = document.getElementById('scan-video');
+const canvas   = document.getElementById('scan-canvas');
+const ctx      = canvas.getContext('2d', { willReadFrequently: true });
+const statusEl = document.getElementById('scan-status');
+const flash    = document.getElementById('scan-ok-flash');
+
+async function startScanner() {
+  if (scanStream) return;
+  statusEl.textContent = 'Kamera açılıyor...';
+
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    video.srcObject = scanStream;
+    await video.play();
+    statusEl.textContent = 'Hazır — barkodu çerçeveye getirin';
+
+    // Native BarcodeDetector varsa kullan (Android Chrome, Edge)
+    if ('BarcodeDetector' in window) {
+      detector = new BarcodeDetector({
+        formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','qr_code','data_matrix','aztec']
+      });
+      statusEl.textContent = 'Hazır ✓';
+      nativeScanLoop();
+    } else {
+      // Fallback: canvas + ZXing (CDN)
+      loadZxingFallback();
+    }
+  } catch (e) {
+    statusEl.textContent = 'Kamera izni reddedildi';
+    showToast('Kamera erişimi reddedildi. Manuel giriş kullanın.');
+    scanStream = null;
+  }
+}
+
+function nativeScanLoop() {
+  if (!scanStream) return;
+  if (video.readyState < 2) { scanRafId = requestAnimationFrame(nativeScanLoop); return; }
+
+  detector.detect(video).then(barcodes => {
+    if (barcodes.length > 0) {
+      const code = barcodes[0].rawValue;
+      const now  = Date.now();
+      if (code !== lastBarcode || now - lastBarcodeTs > 3000) {
+        lastBarcode   = code;
+        lastBarcodeTs = now;
+        onBarcodeDetected(code);
+      }
+    }
+    scanRafId = requestAnimationFrame(nativeScanLoop);
+  }).catch(() => {
+    scanRafId = requestAnimationFrame(nativeScanLoop);
+  });
+}
+
+// ZXing CDN fallback (iOS Safari, eski Chrome)
+let zxingReader = null;
+function loadZxingFallback() {
+  statusEl.textContent = 'Kütüphane yükleniyor...';
+  const s = document.createElement('script');
+  s.src = 'https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js';
+  s.onload = () => {
+    statusEl.textContent = 'Hazır ✓';
+    try {
+      const hints = new Map();
+      const formats = [
+        ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8,
+        ZXing.BarcodeFormat.UPC_A,  ZXing.BarcodeFormat.UPC_E,
+        ZXing.BarcodeFormat.CODE_128, ZXing.BarcodeFormat.CODE_39,
+        ZXing.BarcodeFormat.CODE_93,  ZXing.BarcodeFormat.ITF,
+        ZXing.BarcodeFormat.QR_CODE,
+      ];
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, formats);
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      zxingReader = new ZXing.BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 80 });
+      zxingCanvasLoop();
+    } catch(e) { statusEl.textContent = 'Tarayıcı başlatılamadı'; }
   };
-  html5QrCode.start({ facingMode: 'environment' }, config, onScanSuccess)
-    .catch(() => { html5QrCode = null; showToast('Kamera erişimi reddedildi. Manuel giriş kullanın.'); });
+  s.onerror = () => { statusEl.textContent = 'Bağlantı hatası'; };
+  document.head.appendChild(s);
+}
+
+function zxingCanvasLoop() {
+  if (!scanStream || !zxingReader) return;
+  if (video.readyState < 2) { scanRafId = requestAnimationFrame(zxingCanvasLoop); return; }
+  canvas.width  = video.videoWidth;
+  canvas.height = video.videoHeight;
+  ctx.drawImage(video, 0, 0);
+  try {
+    const img = new ImageData(ctx.getImageData(0,0,canvas.width,canvas.height).data, canvas.width, canvas.height);
+    const lum = ZXing.HTMLCanvasElementLuminanceSource ? new ZXing.HTMLCanvasElementLuminanceSource(canvas) : null;
+    if (lum) {
+      const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(lum));
+      const res = zxingReader.decodeBitmap(bmp);
+      const code = res.getText();
+      const now  = Date.now();
+      if (code !== lastBarcode || now - lastBarcodeTs > 3000) {
+        lastBarcode = code; lastBarcodeTs = now;
+        onBarcodeDetected(code);
+      }
+    }
+  } catch(e) {}
+  scanRafId = setTimeout(zxingCanvasLoop, 80);
 }
 
 function stopScanner() {
-  if (!html5QrCode) return;
-  html5QrCode.stop().catch(() => {}).finally(() => { html5QrCode = null; });
+  if (scanRafId) { cancelAnimationFrame(scanRafId); clearTimeout(scanRafId); scanRafId = null; }
+  if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  if (video)      { video.srcObject = null; }
+  detector    = null;
+  zxingReader = null;
+  lastBarcode = '';
 }
 
-function onScanSuccess(barcode) {
-  if (barcode === currentBarcode) return;
-  currentBarcode = barcode;
-  setTimeout(() => { currentBarcode = ''; }, 3000);
+function onBarcodeDetected(code) {
+  // Titreşim geri bildirimi
+  if (navigator.vibrate) navigator.vibrate(50);
+  // Flash efekti
+  flash.classList.add('show');
+  setTimeout(() => flash.classList.remove('show'), 200);
   document.getElementById('scanner-manual-input').value = '';
-  lookupProduct(barcode, 'screen-scanner');
+  lookupProduct(code, 'screen-scanner');
 }
 
+// Manuel giriş
 document.getElementById('scanner-manual-submit').addEventListener('click', () => {
   const val = document.getElementById('scanner-manual-input').value.trim();
   if (val) lookupProduct(val, 'screen-scanner');
@@ -422,138 +528,184 @@ document.getElementById('scanner-manual-input').addEventListener('keydown', e =>
   if (e.key === 'Enter') document.getElementById('scanner-manual-submit').click();
 });
 
+// ===== ÜRÜN ARAMA =====
 function lookupProduct(barcode, fromScreen) {
-  const product = products.find(p => p.barcode === barcode);
   productBackTarget = fromScreen;
+  const product = products.find(p => p.barcode === barcode);
   if (product) showProductDetail(product);
-  else showNotFound(barcode);
+  else         showNotFound(barcode);
   showScreen('screen-product');
 }
 
 function showProductDetail(product) {
-  document.getElementById('product-detail').style.display = 'flex';
-  document.getElementById('not-found-wrap').style.display = 'none';
+  document.getElementById('product-detail').style.display    = 'flex';
+  document.getElementById('not-found-wrap').style.display    = 'none';
   document.getElementById('product-barcode-display').textContent = product.barcode;
-  document.getElementById('product-name').textContent = product.name;
-  document.getElementById('product-price').textContent = '₺' + Number(product.price).toFixed(2);
-  document.getElementById('product-category').textContent = product.category || 'Genel';
-  document.getElementById('product-stock').textContent = product.stock != null ? product.stock : '—';
-  document.getElementById('qty-val').textContent = '1';
-  document.getElementById('btn-add-cart').onclick = () => addToCart(product, parseInt(document.getElementById('qty-val').textContent));
+  document.getElementById('product-name').textContent        = product.name;
+  document.getElementById('product-price').textContent       = '₺' + Number(product.price).toFixed(2);
+  document.getElementById('product-category').textContent    = product.category || 'Genel';
+  document.getElementById('product-stock').textContent       = product.stock != null ? product.stock : '—';
+  document.getElementById('qty-val').textContent             = '1';
+  document.getElementById('btn-add-cart').onclick = () =>
+    addToCart(product, parseInt(document.getElementById('qty-val').textContent));
 }
 
 function showNotFound(barcode) {
   document.getElementById('product-detail').style.display = 'none';
   document.getElementById('not-found-wrap').style.display = 'flex';
   document.getElementById('not-found-barcode').textContent = 'Barkod: ' + barcode;
-  document.getElementById('btn-add-new-product').onclick = () => openModal(null, barcode);
+  document.getElementById('btn-add-new-product').onclick   = () => openModal(null, barcode);
 }
 
 document.getElementById('qty-minus').addEventListener('click', () => {
   const el = document.getElementById('qty-val');
-  let v = parseInt(el.textContent);
-  if (v > 1) el.textContent = v - 1;
+  if (parseInt(el.textContent) > 1) el.textContent = parseInt(el.textContent) - 1;
 });
 document.getElementById('qty-plus').addEventListener('click', () => {
   const el = document.getElementById('qty-val');
   el.textContent = parseInt(el.textContent) + 1;
 });
 
+// ===== SEPET =====
 function addToCart(product, qty) {
-  const existing = cart.find(i => i.barcode === product.barcode);
-  if (existing) existing.qty += qty;
+  const ex = cart.find(i => i.barcode === product.barcode);
+  if (ex) ex.qty += qty;
   else cart.push({ barcode: product.barcode, name: product.name, price: Number(product.price), qty });
   saveCart(); updateHomeStats();
   showToast(product.name + ' sepete eklendi (' + qty + ' adet)');
 }
 
 function renderCart() {
-  const list = document.getElementById('cart-list');
-  const empty = document.getElementById('cart-empty');
+  const list   = document.getElementById('cart-list');
+  const empty  = document.getElementById('cart-empty');
   const footer = document.getElementById('cart-footer');
   list.innerHTML = '';
   if (cart.length === 0) { empty.style.display = 'flex'; footer.style.display = 'none'; return; }
   empty.style.display = 'none'; footer.style.display = 'block';
+
   cart.forEach((item, idx) => {
     const div = document.createElement('div');
     div.className = 'cart-item';
-    div.innerHTML = `<div class="cart-item-info"><div class="cart-item-name">${esc(item.name)}</div><div class="cart-item-barcode">${esc(item.barcode)}</div></div><div class="cart-item-qty"><button class="cart-qty-btn" data-action="dec" data-idx="${idx}">−</button><span class="cart-qty-num">${item.qty}</span><button class="cart-qty-btn" data-action="inc" data-idx="${idx}">+</button></div><div class="cart-item-price">₺${(item.price*item.qty).toFixed(2)}</div><button class="cart-item-delete" data-idx="${idx}">🗑</button>`;
+    div.innerHTML = `
+      <div class="cart-item-info">
+        <div class="cart-item-name">${esc(item.name)}</div>
+        <div class="cart-item-barcode">${esc(item.barcode)}</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="cart-qty-btn" data-action="dec" data-idx="${idx}">−</button>
+        <span class="cart-qty-num">${item.qty}</span>
+        <button class="cart-qty-btn" data-action="inc" data-idx="${idx}">+</button>
+      </div>
+      <div class="cart-item-price">₺${(item.price*item.qty).toFixed(2)}</div>
+      <button class="cart-item-delete" data-idx="${idx}">🗑</button>`;
     list.appendChild(div);
   });
-  list.querySelectorAll('[data-action]').forEach(btn => {
+  list.querySelectorAll('[data-action]').forEach(btn =>
     btn.addEventListener('click', () => {
       const i = parseInt(btn.dataset.idx);
       if (btn.dataset.action === 'inc') cart[i].qty++;
       else { cart[i].qty--; if (cart[i].qty <= 0) cart.splice(i, 1); }
       saveCart(); updateHomeStats(); renderCart();
-    });
-  });
-  list.querySelectorAll('.cart-item-delete').forEach(btn => {
-    btn.addEventListener('click', () => { cart.splice(parseInt(btn.dataset.idx), 1); saveCart(); updateHomeStats(); renderCart(); });
-  });
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const count = cart.reduce((s, i) => s + i.qty, 0);
-  document.getElementById('cart-item-count').textContent = count + ' adet';
-  document.getElementById('cart-subtotal').textContent = '₺' + total.toFixed(2);
-  document.getElementById('cart-total-display').textContent = '₺' + total.toFixed(2);
+    })
+  );
+  list.querySelectorAll('.cart-item-delete').forEach(btn =>
+    btn.addEventListener('click', () => {
+      cart.splice(parseInt(btn.dataset.idx), 1);
+      saveCart(); updateHomeStats(); renderCart();
+    })
+  );
+  const total = cart.reduce((s,i) => s + i.price*i.qty, 0);
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cart-item-count').textContent   = count + ' adet';
+  document.getElementById('cart-subtotal').textContent     = '₺' + total.toFixed(2);
+  document.getElementById('cart-total-display').textContent= '₺' + total.toFixed(2);
 }
 
 document.getElementById('btn-clear-cart').addEventListener('click', () => {
-  if (cart.length === 0) return;
-  if (confirm('Sepeti temizlemek istediğinize emin misiniz?')) { cart = []; saveCart(); updateHomeStats(); renderCart(); }
+  if (!cart.length) return;
+  if (confirm('Sepeti temizlemek istediğinize emin misiniz?')) {
+    cart = []; saveCart(); updateHomeStats(); renderCart();
+  }
 });
-
 document.getElementById('btn-checkout').addEventListener('click', () => {
-  if (cart.length === 0) return;
+  if (!cart.length) return;
   renderReceipt(); showScreen('screen-receipt');
 });
 
+// ===== FİŞ =====
 function renderReceipt() {
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const receiptNo = 'F' + Date.now().toString().slice(-6);
-  const itemsHtml = cart.map(item => `<div class="receipt-item"><span class="receipt-item-name">${esc(item.name)}</span><span class="receipt-item-qty">${item.qty}x</span><span class="receipt-item-total">₺${(item.price*item.qty).toFixed(2)}</span></div>`).join('');
-  document.getElementById('receipt-content').innerHTML = `<div class="receipt-paper"><div class="receipt-header"><h2>TEKEL YAPI MARKET</h2><p>${dateStr}</p><p>Fiş No: ${receiptNo}</p></div><hr class="receipt-divider"/>${itemsHtml}<hr class="receipt-divider"/><div class="receipt-total-section"><div class="receipt-total-row grand"><span>TOPLAM</span><span>₺${total.toFixed(2)}</span></div></div><div class="receipt-footer"><p>Teşekkür ederiz!</p><p>İyi günler dileriz.</p></div></div>`;
+  const now  = new Date();
+  const date = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  const total= cart.reduce((s,i) => s + i.price*i.qty, 0);
+  const no   = 'F' + Date.now().toString().slice(-6);
+  const rows = cart.map(i => `<div class="receipt-item"><span class="receipt-item-name">${esc(i.name)}</span><span class="receipt-item-qty">${i.qty}x</span><span class="receipt-item-total">₺${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+  document.getElementById('receipt-content').innerHTML = `
+    <div class="receipt-paper">
+      <div class="receipt-header"><h2>TEKEL YAPI MARKET</h2><p>${date}</p><p>Fiş No: ${no}</p></div>
+      <hr class="receipt-divider"/>${rows}<hr class="receipt-divider"/>
+      <div class="receipt-total-section"><div class="receipt-total-row grand"><span>TOPLAM</span><span>₺${total.toFixed(2)}</span></div></div>
+      <div class="receipt-footer"><p>Teşekkür ederiz!</p><p>İyi günler dileriz.</p></div>
+    </div>`;
 }
-
 document.getElementById('btn-print').addEventListener('click', () => window.print());
-document.getElementById('btn-new-sale').addEventListener('click', () => { cart = []; saveCart(); updateHomeStats(); showScreen('screen-home'); showToast('Yeni satış başlatıldı'); });
+document.getElementById('btn-new-sale').addEventListener('click', () => {
+  cart = []; saveCart(); updateHomeStats(); showScreen('screen-home'); showToast('Yeni satış başlatıldı');
+});
 
+// ===== ÜRÜN LİSTESİ =====
 function renderProductList(filter) {
   filter = filter || '';
   const list = document.getElementById('product-list');
   list.innerHTML = '';
   const lc = filter.toLowerCase();
-  const filtered = filter ? products.filter(p => p.name.toLowerCase().includes(lc) || p.barcode.includes(lc)) : products;
-  if (filtered.length === 0) { list.innerHTML = '<div style="text-align:center;padding:40px;color:#999">Ürün bulunamadı</div>'; return; }
+  const filtered = filter
+    ? products.filter(p => p.name.toLowerCase().includes(lc) || p.barcode.includes(lc))
+    : products;
+  if (!filtered.length) { list.innerHTML = '<div style="text-align:center;padding:40px;color:#999">Ürün bulunamadı</div>'; return; }
   filtered.forEach(p => {
     const div = document.createElement('div');
     div.className = 'product-list-item';
-    div.innerHTML = `<div class="product-list-info"><div class="product-list-name">${esc(p.name)}</div><div class="product-list-barcode">${esc(p.barcode)}</div></div><div class="product-list-price">₺${Number(p.price).toFixed(2)}</div><div class="product-list-actions"><button class="edit-btn" data-id="${p.id}">Düzenle</button><button class="delete-btn" data-id="${p.id}">Sil</button></div>`;
+    div.innerHTML = `
+      <div class="product-list-info">
+        <div class="product-list-name">${esc(p.name)}</div>
+        <div class="product-list-barcode">${esc(p.barcode)}</div>
+      </div>
+      <div class="product-list-price">₺${Number(p.price).toFixed(2)}</div>
+      <div class="product-list-actions">
+        <button class="edit-btn" data-id="${p.id}">Düzenle</button>
+        <button class="delete-btn" data-id="${p.id}">Sil</button>
+      </div>`;
     list.appendChild(div);
   });
-  list.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', () => { const p = products.find(x => x.id == btn.dataset.id); if (p) openModal(p); }));
-  list.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', () => {
-    if (confirm('Bu ürünü silmek istiyor musunuz?')) { products = products.filter(x => x.id != btn.dataset.id); saveProducts(); updateHomeStats(); renderProductList(document.getElementById('product-search').value); showToast('Ürün silindi'); }
-  }));
+  list.querySelectorAll('.edit-btn').forEach(btn =>
+    btn.addEventListener('click', () => { const p = products.find(x => x.id == btn.dataset.id); if (p) openModal(p); })
+  );
+  list.querySelectorAll('.delete-btn').forEach(btn =>
+    btn.addEventListener('click', () => {
+      if (confirm('Bu ürünü silmek istiyor musunuz?')) {
+        products = products.filter(x => x.id != btn.dataset.id);
+        saveProducts(); updateHomeStats();
+        renderProductList(document.getElementById('product-search').value);
+        showToast('Ürün silindi');
+      }
+    })
+  );
 }
-
 document.getElementById('product-search').addEventListener('input', e => renderProductList(e.target.value));
 document.getElementById('btn-new-product').addEventListener('click', () => openModal(null));
 
+// ===== MODAL =====
 function openModal(product, prefillBarcode) {
   prefillBarcode = prefillBarcode || '';
-  document.getElementById('modal-title').textContent = product ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle';
-  document.getElementById('form-id').value = product ? product.id : '';
-  document.getElementById('form-barcode').value = product ? product.barcode : prefillBarcode;
-  document.getElementById('form-name').value = product ? product.name : '';
-  document.getElementById('form-price').value = product ? product.price : '';
-  document.getElementById('form-category').value = product ? (product.category || '') : '';
-  document.getElementById('form-stock').value = product ? (product.stock != null ? product.stock : '') : '';
+  document.getElementById('modal-title').textContent    = product ? 'Ürünü Düzenle' : 'Yeni Ürün Ekle';
+  document.getElementById('form-id').value              = product ? product.id   : '';
+  document.getElementById('form-barcode').value         = product ? product.barcode : prefillBarcode;
+  document.getElementById('form-name').value            = product ? product.name    : '';
+  document.getElementById('form-price').value           = product ? product.price   : '';
+  document.getElementById('form-category').value        = product ? (product.category || '') : '';
+  document.getElementById('form-stock').value           = product ? (product.stock != null ? product.stock : '') : '';
   document.getElementById('modal-product').style.display = 'flex';
 }
-
 function closeModal() { document.getElementById('modal-product').style.display = 'none'; }
 document.getElementById('modal-close').addEventListener('click', closeModal);
 document.getElementById('modal-cancel').addEventListener('click', closeModal);
@@ -561,20 +713,20 @@ document.getElementById('modal-product').addEventListener('click', e => { if (e.
 
 document.getElementById('product-form').addEventListener('submit', e => {
   e.preventDefault();
-  const id = document.getElementById('form-id').value;
-  const barcode = document.getElementById('form-barcode').value.trim();
-  const name = document.getElementById('form-name').value.trim();
-  const price = parseFloat(document.getElementById('form-price').value);
+  const id       = document.getElementById('form-id').value;
+  const barcode  = document.getElementById('form-barcode').value.trim();
+  const name     = document.getElementById('form-name').value.trim();
+  const price    = parseFloat(document.getElementById('form-price').value);
   const category = document.getElementById('form-category').value.trim();
   const stockVal = document.getElementById('form-stock').value;
-  const stock = stockVal !== '' ? parseInt(stockVal) : null;
+  const stock    = stockVal !== '' ? parseInt(stockVal) : null;
   if (!barcode || !name || isNaN(price)) { showToast('Lütfen zorunlu alanları doldurun'); return; }
   if (id) {
     const p = products.find(x => x.id == id);
     if (p) { p.barcode = barcode; p.name = name; p.price = price; p.category = category; p.stock = stock; }
   } else {
     if (products.find(p => p.barcode === barcode)) { showToast('Bu barkod zaten kayıtlı'); return; }
-    const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+    const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
     products.push({ id: newId, barcode, name, price, category, stock });
   }
   saveProducts(); updateHomeStats();
@@ -582,17 +734,17 @@ document.getElementById('product-form').addEventListener('submit', e => {
   closeModal();
   showToast(id ? 'Ürün güncellendi' : 'Ürün eklendi');
   if (!id && document.getElementById('screen-product').classList.contains('active')) {
-    const newProd = products.find(p => p.barcode === barcode);
-    if (newProd) { showProductDetail(newProd); document.getElementById('not-found-wrap').style.display = 'none'; document.getElementById('product-detail').style.display = 'flex'; }
+    const np = products.find(p => p.barcode === barcode);
+    if (np) { showProductDetail(np); }
   }
 });
 
+// ===== TOAST =====
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
-
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 showScreen('screen-home');
