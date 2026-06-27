@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tekel Market — Barkod Okuyucu</title>
+  <link rel="stylesheet" href="barkod.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ===== EKRANLAR ===== -->
+
+<!-- Ana Ekran -->
+<div class="screen active" id="screen-home">
+  <div class="topbar">
+    <div class="topbar-logo">TEKEL MARKET</div>
+    <button class="icon-btn" id="btn-admin" title="Yönetim">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </button>
+  </div>
+
+  <div class="home-content">
+    <div class="home-card scan-card" id="btn-scan">
+      <div class="home-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M1 1h3v3H1zm0 5h3v3H1zm0 5h3v3H1zM6 1h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm2 0h1v3h-1zm-8 5h1v3H4zm2 0h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm-8 5h1v3H4zm2 0h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm2-10h3v3h-3zm0 5h3v3h-3zm0 5h3v3h-3z"/></svg>
+      </div>
+      <h3>Barkod Tara</h3>
+      <p>Ürün eklemek için kamerayı aç</p>
+    </div>
+
+    <div class="home-card manual-card" id="btn-manual">
+      <div class="home-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <h3>Manuel Giriş</h3>
+      <p>Barkodu klavye ile yaz</p>
+    </div>
+
+    <div class="home-stats">
+      <div class="stat-box">
+        <span class="stat-val" id="stat-products">0</span>
+        <span class="stat-label">Ürün</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="stat-cart">0</span>
+        <span class="stat-label">Sepet</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="stat-total">₺0</span>
+        <span class="stat-label">Toplam</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tarayıcı Ekranı -->
+<div class="screen" id="screen-scanner">
+  <div class="topbar">
+    <button class="back-btn" data-target="screen-home">← Geri</button>
+    <span class="topbar-title">Barkod Tara</span>
+    <div style="width:60px"></div>
+  </div>
+  <div class="scanner-wrap">
+    <div id="qr-reader"></div>
+    <div class="scanner-frame">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="scan-line"></div>
+    </div>
+    <p class="scan-hint">Barkodu çerçeve içine getirin</p>
+  </div>
+  <div class="manual-input-row">
+    <input type="text" id="scanner-manual-input" placeholder="Barkodu buraya yazın..." inputmode="numeric" />
+    <button id="scanner-manual-submit">Ara</button>
+  </div>
+</div>
+
+<!-- Ürün Detay Ekranı -->
+<div class="screen" id="screen-product">
+  <div class="topbar">
+    <button class="back-btn" id="product-back-btn">← Geri</button>
+    <span class="topbar-title">Ürün Detayı</span>
+    <div style="width:60px"></div>
+  </div>
+  <div class="product-detail">
+    <div class="product-barcode-display" id="product-barcode-display"></div>
+    <div class="product-image-placeholder">
+      <svg viewBox="0 0 80 80" fill="none"><rect width="80" height="80" rx="16" fill="#f0f0f0"/><path d="M20 55 L30 40 L40 48 L52 30 L60 55 Z" fill="#ccc"/><circle cx="28" cy="35" r="5" fill="#ccc"/></svg>
+    </div>
+    <h2 class="product-name" id="product-name">—</h2>
+    <div class="product-price" id="product-price">₺0.00</div>
+    <div class="product-meta">
+      <span id="product-category">—</span>
+    </div>
+    <div class="product-stock" id="product-stock-wrap">
+      Stok: <strong id="product-stock">—</strong>
+    </div>
+
+    <div class="qty-row">
+      <button class="qty-btn" id="qty-minus">−</button>
+      <span class="qty-val" id="qty-val">1</span>
+      <button class="qty-btn" id="qty-plus">+</button>
+    </div>
+
+    <button class="add-cart-btn" id="btn-add-cart">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7 17h11v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H18c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0022.46 4H5.21L4.27 2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      Sepete Ekle
+    </button>
+  </div>
+
+  <!-- Ürün bulunamadı -->
+  <div class="not-found-wrap" id="not-found-wrap" style="display:none">
+    <div class="not-found-icon">🔍</div>
+    <h3>Ürün Bulunamadı</h3>
+    <p id="not-found-barcode"></p>
+    <button class="outline-btn" id="btn-add-new-product">+ Bu Barkod İçin Ürün Ekle</button>
+  </div>
+</div>
+
+<!-- Sepet Ekranı -->
+<div class="screen" id="screen-cart">
+  <div class="topbar">
+    <button class="back-btn" data-target="screen-home">← Geri</button>
+    <span class="topbar-title">Sepet</span>
+    <button class="clear-btn" id="btn-clear-cart">Temizle</button>
+  </div>
+  <div class="cart-list" id="cart-list"></div>
+  <div class="cart-empty" id="cart-empty" style="display:none">
+    <div style="font-size:3rem">🛒</div>
+    <p>Sepet boş</p>
+  </div>
+  <div class="cart-footer" id="cart-footer">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Ürün Sayısı</span><span id="cart-item-count">0</span></div>
+      <div class="summary-row"><span>Ara Toplam</span><span id="cart-subtotal">₺0.00</span></div>
+      <div class="summary-row total-row"><span>TOPLAM</span><span id="cart-total-display">₺0.00</span></div>
+    </div>
+    <button class="checkout-btn" id="btn-checkout">Ödeme Al / Fiş Yazdır</button>
+  </div>
+</div>
+
+<!-- Fiş Ekranı -->
+<div class="screen" id="screen-receipt">
+  <div class="topbar">
+    <button class="back-btn" data-target="screen-cart">← Geri</button>
+    <span class="topbar-title">Fiş</span>
+    <button class="icon-btn" id="btn-print">🖨️</button>
+  </div>
+  <div class="receipt" id="receipt-content"></div>
+  <div class="receipt-actions">
+    <button class="checkout-btn" id="btn-new-sale">Yeni Satış Başlat</button>
+  </div>
+</div>
+
+<!-- Ürün Yönetimi Ekranı -->
+<div class="screen" id="screen-products">
+  <div class="topbar">
+    <button class="back-btn" data-target="screen-home">← Geri</button>
+    <span class="topbar-title">Ürün Yönetimi</span>
+    <button class="add-icon-btn" id="btn-new-product">+</button>
+  </div>
+  <div class="search-bar-wrap">
+    <input type="search" id="product-search" placeholder="Ürün veya barkod ara..." />
+  </div>
+  <div class="product-list" id="product-list"></div>
+</div>
+
+<!-- Ürün Ekle/Düzenle Modal -->
+<div class="modal-overlay" id="modal-product" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Ürün Ekle</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="product-form">
+      <input type="hidden" id="form-id" />
+      <div class="form-group">
+        <label>Barkod *</label>
+        <input type="text" id="form-barcode" placeholder="8699421972038" inputmode="numeric" required />
+      </div>
+      <div class="form-group">
+        <label>Ürün Adı *</label>
+        <input type="text" id="form-name" placeholder="Ürün adı" required />
+      </div>
+      <div class="form-group">
+        <label>Fiyat (₺) *</label>
+        <input type="number" id="form-price" placeholder="0.00" step="0.01" min="0" required />
+      </div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <input type="text" id="form-category" placeholder="Kategori" />
+      </div>
+      <div class="form-group">
+        <label>Stok</label>
+        <input type="number" id="form-stock" placeholder="0" min="0" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="outline-btn" id="modal-cancel">İptal</button>
+        <button type="submit" class="add-cart-btn">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Alt Navigasyon -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-screen="screen-home">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Ana Sayfa</span>
+  </button>
+  <button class="nav-item" data-screen="screen-scanner">
+    <svg viewBox="0 0 24 24"><path d="M1 1h3v3H1zm0 5h3v3H1zm0 5h3v3H1zM6 1h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm2 0h1v3h-1zm-8 5h1v3H4zm2 0h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm-8 5h1v3H4zm2 0h1v3H6zm2 0h1v3H8zm2 0h1v3h-1zm2-10h3v3h-3zm0 5h3v3h-3zm0 5h3v3h-3z"/></svg>
+    <span>Tara</span>
+  </button>
+  <button class="nav-item cart-nav-btn" data-screen="screen-cart">
+    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7 17h11v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H18c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0022.46 4H5.21L4.27 2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    <span>Sepet</span>
+    <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+  </button>
+  <button class="nav-item" data-screen="screen-products">
+    <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+    <span>Ürünler</span>
+  </button>
+</nav>
+
+<script src="barkod.js"></script>
+</body>
+</html>
